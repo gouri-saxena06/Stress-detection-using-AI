@@ -1,0 +1,233 @@
+:root {
+  --bg: #eef2ef;
+  --paper: #fbfcfb;
+  --ink: #1f2a24;
+  --ink-soft: #56675d;
+  --line: #d7ded9;
+  --calm: #3f7566;
+  --calm-soft: #cfe3da;
+  --moderate: #c98a3a;
+  --moderate-soft: #f0dcb8;
+  --high: #c25a45;
+  --high-soft: #f0d0c6;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 56px 20px 40px;
+}
+
+.wrap { width: 100%; max-width: 640px; }
+
+.hero { margin-bottom: 28px; }
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--calm);
+  font-weight: 600;
+}
+
+h1 {
+  font-family: 'Fraunces', serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-size: 48px;
+  margin: 6px 0 10px;
+  color: var(--ink);
+}
+
+.sub {
+  color: var(--ink-soft);
+  font-size: 15.5px;
+  line-height: 1.55;
+  max-width: 52ch;
+  margin: 0;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: 0 1px 2px rgba(31,42,36,0.04), 0 12px 32px -18px rgba(31,42,36,0.18);
+}
+
+.entry-label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+textarea {
+  width: 100%;
+  min-height: 140px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+textarea:focus {
+  border-color: var(--calm);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.hint { font-size: 12.5px; color: var(--ink-soft); }
+
+button#analyzeBtn {
+  background: var(--calm);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 11px 26px;
+  font-size: 14.5px;
+  font-weight: 600;
+  font-family: 'IBM Plex Sans', sans-serif;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+button#analyzeBtn:hover { background: #345f53; }
+button#analyzeBtn:active { transform: scale(0.97); }
+button#analyzeBtn:disabled { opacity: 0.6; cursor: default; }
+
+.result {
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 26px;
+  align-items: center;
+}
+
+.result.hidden, .error.hidden { display: none; }
+
+.gauge-block {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  flex-shrink: 0;
+}
+
+.gauge { width: 140px; height: 140px; transform: rotate(-90deg); }
+
+.gauge-track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 12;
+}
+
+.gauge-fill {
+  fill: none;
+  stroke: var(--calm);
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 440;
+  stroke-dashoffset: 440;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.4,0,0.2,1), stroke 0.5s ease;
+}
+
+.gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#gaugePct {
+  font-family: 'Fraunces', serif;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.gauge-level {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.detail-block { flex: 1; min-width: 0; }
+
+.detail-block h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.level-desc {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 14px;
+}
+
+.indicators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  font-size: 12.5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--calm-soft);
+  color: var(--calm);
+  font-weight: 500;
+}
+
+.error {
+  margin-top: 16px;
+  color: var(--high);
+  font-size: 13.5px;
+}
+
+footer {
+  margin-top: 22px;
+  text-align: center;
+}
+
+footer p {
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  max-width: 52ch;
+  margin: 0 auto;
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 38px; }
+  .card { padding: 20px; }
+  .result { flex-direction: column; align-items: flex-start; }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steadier — Text Stress Detector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">text stress detector</span>
+    <h1>Steadier</h1>
+    <p class="sub">Write a few sentences about your day, your work, whatever's on your mind. Steadier reads the language for signs of strain and reflects it back — nothing is saved.</p>
+  </header>
+
+  <main class="card">
+    <label for="entry" class="entry-label">What's going on?</label>
+    <textarea id="entry" placeholder="e.g. I have three deadlines this week and I haven't slept properly in days..."></textarea>
+    <div class="row">
+      <span class="hint" id="charcount">0 / 4000</span>
+      <button id="analyzeBtn">Analyze</button>
+    </div>
+
+    <div id="result" class="result hidden">
+      <div class="gauge-block">
+        <svg id="gauge" viewBox="0 0 160 160" class="gauge">
+          <circle cx="80" cy="80" r="70" class="gauge-track"/>
+          <circle cx="80" cy="80" r="70" class="gauge-fill" id="gaugeFill"/>
+        </svg>
+        <div class="gauge-center">
+          <span id="gaugePct">0%</span>
+          <span id="gaugeLevel" class="gauge-level">—</span>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <h2 id="levelHeading">—</h2>
+        <p id="levelDesc" class="level-desc"></p>
+        <div id="indicators" class="indicators"></div>
+      </div>
+    </div>
+
+    <p id="errorMsg" class="error hidden"></p>
+  </main>
+
+  <footer>
+    <p>Not a diagnostic or medical tool — a language pattern model trained for this demo. If you're struggling, talking to a doctor, therapist, or someone you trust is always a good next step.</p>
+  </footer>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
